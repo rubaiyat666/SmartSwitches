@@ -1,0 +1,14 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.tmp
+.temp
+.bak
+.backup
+~
+
+# Auto-saves  temp exports (uncomment if exporting locally)
+# .zip
+# Gerber_
+# BOM_
+# CPL_
