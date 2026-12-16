@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID // CTRL</title>
+  <style>
+    /* ============================================================
+       THE PEDALBOARD: CHANGE ANYTHING HERE TO RE-SKIN THE VIBE
+       ============================================================ */
+    :root {
+      --bg-void: #070709;          /* Deep background darkness */
+      --aura-ambient: #1d0912;     /* Subtle background haze */
+      --off-color: #363640;        /* Dimmed icon & text color when OFF */
+      --on-core: #fff0f5;          /* Bright inner filament when ON */
+      --on-glow: #e11d48;          /* Main neon aura (Crimson = Koi No Yokan) */
+      --glow-spread: 38px;         /* How wide the dreamy light bleeds */
+      --fade-speed: 0.65s;         /* Reverb tail speed for light fade */
+      --icon-size: 130px;          /* Size of the power emblem */
+    }
+
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, var(--aura-ambient) 0%, var(--bg-void) 72%);
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Subtle analog film grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+      background-size: 3px 3px;
+      pointer-events: none;
+    }
+
+    .power-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 30px;
+      outline: none;
+    }
+
+    .power-icon {
+      width: var(--icon-size);
+      height: var(--icon-size);
+      stroke: var(--off-color);
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke var(--fade-speed) ease, filter var(--fade-speed) ease, transform 0.25s ease;
+    }
+
+    .power-btn:active .power-icon {
+      transform: scale(0.94);
+    }
+
+    .status-label {
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 0.45em;
+      padding-left: 0.45em; /* Optical centering for wide letter-spacing */
+      color: var(--off-color);
+      transition: color var(--fade-speed) ease, text-shadow var(--fade-speed) ease;
+    }
+
+    /* ============================================================
+       IGNITED STATE (WHEN POWER IS ON)
+       ============================================================ */
+    body.is-on .power-icon {
+      stroke: var(--on-core);
+      filter: drop-shadow(0 0 10px var(--on-glow)) drop-shadow(0 0 var(--glow-spread) var(--on-glow));
+    }
+
+    body.is-on .status-label {
+      color: var(--on-core);
+      text-shadow: 0 0 12px var(--on-glow), 0 0 28px var(--on-glow);
+    }
+  </style>
+</head>
+<body class="%STATE_CLASS%">
+
+  <button class="power-btn" id="toggleBtn" aria-label="Toggle Power">
+    <!-- Minimal Vector Power Symbol -->
+    <svg class="power-icon" viewBox="0 0 24 24">
+      <path d="M12 2v10"></path>
+      <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+    </svg>
+    <span class="status-label" id="statusText">%STATE_TEXT%</span>
+  </button>
+
+  <script>
+    // Choose which ESP32 pin this button controls ("26" or "27")
+    const TARGET_PIN = "26";
+
+    const btn = document.getElementById("toggleBtn");
+    const statusText = document.getElementById("statusText");
+    let isOn = document.body.classList.contains("is-on");
+
+    btn.addEventListener("click", () => {
+      isOn = !isOn;
+      const command = isOn ? "on" : "off";
+
+      // 1. Immediately update the glow & text for instant tactile feel
+      document.body.classList.toggle("is-on", isOn);
+      statusText.textContent = isOn ? "ON" : "OFF";
+
+      // 2. Whisper the command to your ESP32 server in the background
+      fetch(`/${TARGET_PIN}/${command}`).catch(err => {
+        console.log("ESP32 signal interrupted:", err);
+      });
+    });
+  </script>
+</body>
+</html>
