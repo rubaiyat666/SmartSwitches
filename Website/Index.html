@@ -13,15 +13,14 @@
 
   <p> AN ESP32 CLOUD CONTROLLER </p>
   
-  <button class="btn" id="btn" type="button">OFF</button>
-  <button class="btn" type="button">OFF</button>
-  <button class="btn" type="button">OFF</button>
-  <button class="btn" type="button">OFF</button>
-
+  <button class="btn"  type ="button" onclick="toggleRelay(0)">OFF</button>
+  <button  class = "btn" type ="button" onclick ="toggleRelay(1)">OFF</button>
+  <button class="btn" type="button" onclick ="toggleRelay(2)">OFF</button>
+  <button   class ="btn " type ="button" onclick="toggleRelay(3)">OFF</button>
 
   
   
-  <a class= "devLink" href="https://voyage.hackclub.com/u/rubaiyat">
+  <a class = "devLink" href="https://voyage.hackclub.com/u/rubaiyat">
     DEVELOPER
   </a>
   <style>
@@ -78,6 +77,11 @@
     }
     .btn:active{
       transform: scale(0.98);
+
+    }
+    .devLink:hover {
+      color: black;
+      border-bottom-color: black;
     }
 
     p {
@@ -110,10 +114,36 @@
   </style>
 
   <script>
-    var btn = document.getElementById("btn")
-    btn.onclick=function() {
-      
+    var buttons = document.getElementsByClassName("btn");
+    function applyStateString(bits){
+      var i = 0;
+      while(i<buttons.length && i<bits.length){
+        if (bits.charAt(i) === "1"){
+          buttons[1].textContent= "ON";
+          buttons[1].className = "btnIsOn";
+
+        }
+        else {
+          buttons[1].textContent= "OFF";
+          buttons[1].className = "btnIsOFF";
+        }
+        i=1+i;
+
+      }
     }
+
+    function toggleRelay(index) {
+      fetch("/toggle?id" + index, {method:"POST"})
+      .then(function(response){return response.text();})
+      .then(function(bits) { applyStateString(bits.trim());});
+
+    }
+    
+    fetch("/state")
+    .then(function(response) {return respomse.text();})
+    .then(function(bits) { applyStateString(bits.trim());});
+
+    
   </script>
   
 
