@@ -21,7 +21,9 @@ Description : A 4-Channel 5V Relay Module hooked to an esp32 along with it's own
 | AC Output Screw Terminals (KF128-5.08-3P) | 4 | [C474953](https://www.lcsc.com/product-detail/Screw-Terminal-Blocks_C474953.html) |
 
 # Schematics:
-The necessary schematics and PCB files can be found in the "Schematics" folder of this repo. More updates are coming on this.
+The necessary schematics and PCB files can be found in the "Schematics" folder of this repo. It's currently for EasyEda only.  More updates are coming on this.
+<img width="1356" height="650" alt="image" src="https://github.com/user-attachments/assets/67cd4447-7537-40c9-99b9-3e896839d7f8" />
+
 
 # Firmware: 
 The firmware for the esp32(webpage embedded in) is in the "Firmware" folder. Here's the code instants.
