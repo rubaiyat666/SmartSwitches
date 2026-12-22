@@ -1,7 +1,7 @@
 #include <WiFi.h>
 
-const char* ssid = "Litupori";
-const char* passWord = "rubaiyat3724";
+const char* ssid = "ReplaceWithSSID";
+const char* passWord = "ReplaceWithPassword";
 
 WiFiServer server(80);
 
