@@ -49,6 +49,12 @@ There is a dedicated webpage called 'VOID' that handles the user interface. It i
 - Control the switchess!
 
 
+Working video:
+
+https://github.com/user-attachments/assets/c6f22326-dc47-416c-920a-21347db1df1e
+
+
+
 
 
 
