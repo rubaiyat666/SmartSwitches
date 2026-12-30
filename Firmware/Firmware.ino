@@ -3,9 +3,9 @@
 
 
 
-const char* ssid ="ReplaceWithSSID";
+const char* ssid ="Litupori";
 
-const char* password="RelpaceWithPass";
+const char* password="rubaiyat3724";
 
 
 
@@ -75,7 +75,7 @@ void setup() {
 }
 
 void loop(){
-  WiFiClient client = server.available();
+  WiFiClient client = server.accept();
   if (!client) return;
 
   currentTime = millis();
@@ -343,12 +343,11 @@ void loop(){
 
 
   }
-<<<<<<< HEAD
-}
-=======
+
+
+
 
 
   client.stop();
 
 }
->>>>>>> 4b7923f (Pushed the unpushed codes)
