@@ -3,9 +3,9 @@
 
 
 
-const char* ssid ="Litupori";
+const char* ssid ="ReplaceWithSSID";
 
-const char* password="rubaiyat3724";
+const char* password="ReplacewithPass";
 
 
 
