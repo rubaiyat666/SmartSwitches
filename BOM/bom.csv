@@ -1,0 +1,16 @@
+﻿Part,Qty,LCSC Part #,Unit Price USD,Subtotal USD, Link
+5V SPDT Power Relay (SRD-05VDC-SL-C),4,C35449,0.4448,1.7792,https://www.lcsc.com/product-detail/Power-Relays_SONGLE-SRD-05VDC-SL-C_C35449.html
+Optocoupler (PC817C),4,C3025164,0.039,0.156,https://www.lcsc.com/product-detail/Optocouplers-Phototransistor-Output_Sharp-PC817C_C3025164.html
+"NPN Transistor (S8050, SOT-23)",4,C7529098,0.02,0.08,https://www.lcsc.com/product-detail/Bipolar-Transistors-BJT_C7529098.html
+"Diode (1N4148, SOD-123)",4,C2972760,0.02,0.08,https://www.lcsc.com/product-detail/Switching-Diodes_C2972760.html
+Channel Indicator LED (0805 Red),4,C2295,0.02,0.08,https://www.lcsc.com/product-detail/Light-Emitting-Diodes-LED_KENTO-KT-0805R_C2295.html
+"Resistor (1kΩ, 0805)",8,C17513,0.01,0.08,https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_UNI-ROYAL-0805W8F1001T5E_C17513.html
+"Resistor (10kΩ, 0805)",4,C17414,0.01,0.04,https://www.lcsc.com/product-detail/Chip-Resistor-Surface-Mount_UNI-ROYAL-0805W8F1002T5E_C17414.html
+Capacitor (100µF 16V),1,C37308,0.15,0.15,https://www.lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-SMD_C37308.html
+"Bypass Capacitor (100nF 50V, 0805)",1,C49678,0.02,0.02,https://www.lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_FH-0805B104K500NT_C49678.html
+Input Pin Header (1x6P 2.54mm),1,C37208,0.05,0.05,https://www.lcsc.com/product-detail/Pin-Headers_C37208.html
+JD-VCC / VCC Jumper Header (1x2P 2.54mm),1,C124375,0.03,0.03,https://www.lcsc.com/product-detail/Pin-Headers_C124375.html
+AC Output Screw Terminals (KF128-5.08-3P),4,C474953,0.25,1,https://www.lcsc.com/product-detail/Screw-Terminal-Blocks_C474953.html
+Esp32 Wroom,1,,10.31,$10.31 ,https://www.aliexpress.com/item/1005010536379706.html?spm=a2g0o.productlist.main.2.6a2b241d2rOjfg&algo_pvid=aeefcd9e-98da-4d11-84f5-453cd1327230&algo_exp_id=aeefcd9e-98da-4d11-84f5-453cd1327230-1&pdp_ext_f=%7B%22order%22%3A%2211%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21BDT%213157.16%211483.76%21%21%21145.50%2168.38%21%402102f7bd17986996321152946e0fa7%2112000052738630289%21sea%21BD%210%21ABX%211%210%21n_tag%3A-29910%3Bd%3Aa159d775%3Bm03_new_user%3A-29895&curPageLogUid=QLKa5L6GA7X4&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005010536379706%7C_p_origin_prod%3A
+,,,,,
+Estimated total,,,,13.8552,
