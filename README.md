@@ -36,13 +36,15 @@ There is a dedicated webpage called 'VOID' that handles the user interface. It i
 <img width="1366" height="660" alt="image" src="https://github.com/user-attachments/assets/394aa91b-39f4-4841-99eb-dc6d0f846d29" />
 
 # Instructions:
+[Important: you have to have the ESP32 board package by Espressif Systems in Arduino IDE and have selected your ESP32 board to compile the code]
+
 - Get the firmware from above and add your ssid and password to connect the ESP to the web.
 
 - Upload it to your ESP32 using any flashing tool.(no libraries to install)
 
 - Wait for the ESP to provide the IP in the serial monitor.
 
-- Connect your module input channels to ESP32's 26,27,28and 29th pin respectively. (Note: please test in safer low voltages before using live wires)
+- Connect your module input channels to ESP32's 26,27,25 and 33th pin respectively. (Note: please test in safer low voltages before using live wires)
 
 - Power the ESP32 and open the IP in your browser.
 
